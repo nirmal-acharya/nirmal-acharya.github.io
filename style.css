@@ -1,0 +1,93 @@
+/* Shares the dracharya.tech system: celadon field, navy ink, red for trust. */
+@font-face { font-family: "Literata"; src: url("fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --paper: oklch(98.5% 0.006 160); --field: oklch(85% 0.075 157); --field-2: oklch(77% 0.08 157); --ink: oklch(23% 0.05 268); --ink-2: oklch(36% 0.04 266);
+  --rule: oklch(84% 0.018 200); --trust: oklch(54% 0.2 28); --focus: oklch(50% 0.2 28);
+  --display: "Literata", Georgia, serif; --body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --gutter: 64px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: clamp(2.375rem, 4.4vw + 0.75rem, 4.75rem); line-height: 1.02; }
+h2 { font-size: clamp(1.75rem, 1.6vw + 1rem, 2.625rem); line-height: 1.12; }
+a { color: inherit; text-decoration-color: var(--trust); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { color: var(--trust); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.lead { font-size: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem); line-height: 1.45; text-wrap: pretty; }
+.wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: 16px; top: -80px; padding: 12px 16px; background: var(--ink); color: var(--paper); z-index: 5; }
+.skip:focus { top: 16px; }
+
+.play { background: var(--field); }
+.bar { display: flex; justify-content: space-between; gap: 24px; padding-block: 20px; font-weight: 600; }
+.bar a { padding-block: 8px; text-decoration: none; }
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 16px 48px; align-items: end; padding-top: 8px; }
+.stage { position: relative; height: clamp(400px, 56vh, 560px); margin-top: 8px; }
+.stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tag { position: absolute; line-height: 1.25; pointer-events: none; }
+.tag b { display: block; font: 600 clamp(1.125rem, 0.6vw + 0.875rem, 1.5rem)/1.15 var(--display); letter-spacing: -0.012em; }
+.tag span { display: block; margin-top: 4px; color: var(--ink-2); }
+.track { stroke: var(--ink); stroke-opacity: 0.35; stroke-width: 1.5; }
+.avg { stroke: var(--ink); stroke-width: 2; }
+.avgt { fill: var(--ink-2); font: 500 0.875rem var(--body); }
+.band--useful, .node--useful, .node--again { fill: var(--ink); }
+.band--trust, .band--link { fill: var(--trust); stroke: var(--field); stroke-width: 2; }
+.node--trust { fill: var(--trust); }
+.band { transition: fill 220ms; }
+.band.is-held { fill: var(--field-2); }
+.grip { cursor: grab; touch-action: none; }
+.grip:active { cursor: grabbing; }
+.grip:focus { outline: none; }
+.grip .hit { fill: transparent; }
+.grip .knob { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.grip--trust .knob { stroke: var(--trust); }
+.grip .chev { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.grip:hover .knob { fill: var(--field); }
+.grip:focus-visible .knob { stroke: var(--focus); stroke-width: 6; }
+.read { display: grid; grid-template-columns: minmax(0, 7fr) auto; gap: 16px 48px; align-items: center; padding-block: 20px 36px; }
+.say { min-height: 2.5em; max-width: 46ch; font: 500 clamp(1.1875rem, 0.6vw + 1rem, 1.5rem)/1.3 var(--display); text-wrap: pretty; }
+.tries { display: flex; flex-wrap: wrap; gap: 12px; }
+.tries button { min-height: 48px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink); font: 600 1rem var(--body); cursor: pointer; }
+.tries button:hover { background: var(--ink); color: var(--paper); }
+.tries button:active { transform: translateY(1px); }
+
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px 96px; padding-block: 112px; }
+.study p { margin-top: 20px; max-width: 54ch; }
+.nums { margin-top: 32px; }
+.nums div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding-block: 12px; border-top: 1px solid var(--rule); }
+.nums dd { font: 600 1.875rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.nums .red dd { color: var(--trust); }
+.limits ul { margin-top: 24px; }
+.limits li { padding-block: 12px; border-top: 1px solid var(--rule); max-width: 58ch; }
+.me { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 48px 96px; align-items: center; padding-block: 0 112px; }
+.me img { display: block; width: 100%; max-width: 380px; height: auto; border-radius: 4px; background: var(--field); }
+.me h2 { max-width: 20ch; }
+.me .lead { margin-top: 20px; max-width: 46ch; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; font-weight: 600; }
+.links a { display: inline-block; padding-block: 8px; }
+.foot { padding-block: 24px 40px; font-size: 0.9375rem; color: var(--ink-2); }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; }
+  .intro, .read, .study { grid-template-columns: minmax(0, 1fr); }
+  .study { gap: 64px; padding-block: 72px; }
+  .me { gap: 32px 40px; padding-bottom: 72px; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 16px; }
+  .bar { padding-block: 8px; }
+  .intro { gap: 12px; padding-top: 4px; }
+  .stage { height: 430px; margin-top: 12px; }
+  .tag span { font-size: 0.9375rem; }
+  .me { grid-template-columns: minmax(0, 1fr); }
+  .me img { max-width: 240px; }
+  .tries { gap: 8px; }
+  .tries button { padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .band { transition: none; } }

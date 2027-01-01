@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Would you use this AI again? | Nirmal Acharya</title>
+  <meta name="description" content="Drag usefulness and trust to see how they moved together in a survey of 366 Amazon customers. An interactive version of published research by Dr Nirmal Acharya.">
+  <link rel="canonical" href="https://nirmal-acharya.github.io/">
+  <meta property="og:title" content="Would you use this AI again?">
+  <meta property="og:description" content="Drag usefulness and trust, and see how they relate to wanting to use it again. From a survey of 366 people.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nirmal-acharya.github.io/">
+  <meta property="og:image" content="https://nirmal-acharya.github.io/images/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Three handles joined by bands. Usefulness and trust both lead to wanting to use an AI again.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#a9dcb9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#study">Skip to the study</a>
+  <main>
+    <section class="play">
+      <div class="wrap">
+        <header class="bar">
+          <a href="#me">Nirmal Acharya</a>
+          <a href="https://dracharya.tech">dracharya.tech</a>
+        </header>
+        <div class="intro">
+          <h1>Would you use this AI again?</h1>
+          <p class="lead">Drag how useful it is and how much you trust it. The answer moves by itself.</p>
+        </div>
+        <div class="stage" id="stage">
+          <svg id="model" role="group" aria-label="Interactive model with two handles to move"></svg>
+          <p class="tag tag--useful"><b>It is useful</b><span data-level="useful"></span></p>
+          <p class="tag tag--trust"><b>I trust it</b><span data-level="trust"></span></p>
+          <p class="tag tag--again"><b>I want to use it again</b><span data-level="again"></span></p>
+          <noscript><p class="lead">The interactive model needs JavaScript. The result is below: usefulness had about twice the direct effect of trust.</p></noscript>
+        </div>
+        <div class="read">
+          <p class="say" id="say" aria-live="polite"></p>
+          <div class="tries" role="group" aria-label="Try an example">
+            <button type="button" data-try="1.5,-1.5">Useful, not trusted</button>
+            <button type="button" data-try="-1.5,1.5">Trusted, not useful</button>
+            <button type="button" data-try="reset">Start again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap study" id="study">
+      <div>
+        <h2>Usefulness pulls about twice as hard as trust</h2>
+        <p class="lead">Each band is as wide as the effect my co-authors and I measured.</p>
+        <dl class="nums">
+          <div><dt>Usefulness to using it again</dt><dd>0.573</dd></div>
+          <div class="red"><dt>Trust to using it again</dt><dd>0.282</dd></div>
+          <div class="red"><dt>Usefulness to trust</dt><dd>0.603</dd></div>
+        </dl>
+        <p>That last one is why trust moves when you drag usefulness. People who found the AI useful also tended to trust it.</p>
+        <p><a href="https://doi.org/10.3390/jtaer18010004">Read the 2022 paper (open access)</a></p>
+      </div>
+      <div class="limits">
+        <h2>What it can’t tell you</h2>
+        <ul>
+          <li><b>What you will do.</b> It shows a pattern across 366 people, not a prediction about one.</li>
+          <li><b>What people did next.</b> The survey asked what they wanted to do.</li>
+          <li><b>What causes what.</b> Everyone answered once, so it shows which answers went together.</li>
+          <li><b>How every AI works.</b> They were Amazon customers in Australia, asked about its product recommendations.</li>
+        </ul>
+        <p>One part is left out here to keep it simple. People who trust easily in general also trusted this AI more (0.325).</p>
+      </div>
+    </section>
+
+    <section class="wrap me" id="me">
+      <img src="images/nirmal-acharya.webp" width="560" height="700" alt="Nirmal Acharya, smiling, in a navy suit" loading="lazy">
+      <div>
+        <h2>I’m Nirmal. I study why people trust AI and keep using it.</h2>
+        <p class="lead">I research responsible AI and AI literacy at Griffith University in Brisbane, and teach marketing and business.</p>
+        <ul class="links">
+          <li><a href="https://dracharya.tech">My website</a></li>
+          <li><a href="https://dracharya.tech/research">All my papers</a></li>
+          <li><a href="https://scholar.google.com/citations?user=XtVuH4oAAAAJ&amp;hl=en">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-2132-5184">ORCID</a></li>
+          <li><a href="https://www.linkedin.com/in/nirmalacharya">LinkedIn</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot"><p>© 2027 Nirmal Acharya. Views here are my own and not those of any institution I work for.</p></footer>
+  <script src="model.js"></script>
+</body>
+</html>
